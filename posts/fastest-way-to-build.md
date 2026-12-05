@@ -53,7 +53,18 @@ leaf serve
 
 The setup experience is just as sweet as every other Leaf module. You install Eien, and it sets up everything for you, including FrankenPHP, then wires up Leaf to use worker mode automatically. From there, a normal `leaf serve` runs your app on Eien in place of the traditional PHP server. Leaf MVC apps work the same way as basic Leaf apps.
 
-The difference shows up in the numbers. On our test Mac, a JSON route in the Leaf MVC starter went from about 10,700 requests per second on the classic server to about 54,700 on Eien. The 99th percentile response time went from about 17.6 ms to 1.5 ms. That is one machine and one route, so your numbers will differ.
+The difference shows up in the numbers. We served the same JSON route, a list of 25 users, from each setup on our test Mac and counted requests per second:
+
+| Setup | Classic | Worker |
+| :-- | --: | --: |
+| Plain PHP (no framework) | 40,550 | 60,232 |
+| Bare Leaf | 32,431 | 55,123 |
+| Leaf MVC | 11,624 | 54,263 |
+| Laravel | 9,560 | 22,748 |
+
+A Leaf MVC app answers close to five times as many requests on Eien, and its 99th percentile response time drops from about 17 ms to 1.5 ms. In worker mode Leaf runs at about 90% of the speed of plain PHP with no framework at all.
+
+Each figure is the median of three runs with 32 connections and no database. Every setup ran on FrankenPHP 1.14 in production mode, and Laravel is version 13 after `artisan optimize`, with Octane for its worker figures. That is one machine and one route, so your numbers will differ.
 
 **Note that** Eien 5.0 is out today, and will be the default way Leaf apps are served. Here are a few things you need to know:
 
