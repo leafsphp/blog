@@ -65,7 +65,7 @@ The difference shows up in the numbers. On our test Mac, a JSON route in the Lea
     <strong>Try Eien on your app</strong>
     <span>It takes two commands and no rewrite.</span>
   </div>
-  <a href="https://leafphp.dev/docs/eien">Read the Eien docs</a>
+  <a href="https://leafphp.dev/docs/eien">Read the Eien docs <i aria-hidden="true">→</i></a>
 </div>
 
 ## PHP 8.6
@@ -117,7 +117,7 @@ Leaf for Mac is the piece still to come, and getting it out of private testing i
     <strong>Start building with Leaf</strong>
     <span>Create a new app with one command, by hand or with your coding agent.</span>
   </div>
-  <a href="https://leafphp.dev/docs/">Get started</a>
+  <a href="https://leafphp.dev/docs/">Start building <i aria-hidden="true">→</i></a>
 </div>
 
 Thank you to everyone who filed issues and sent pull requests this year. If you are starting something on Leaf, tell us about it on [Discord](https://discord.gg/Pkrm9NJPE3) or on X at [@leafphp](https://x.com/leafphp).

@@ -314,45 +314,72 @@ pre::-webkit-scrollbar-thumb {
 .lc .keyrest{fill:var(--vp-c-divider,rgba(0,0,0,.08))}
 
 /* --- post call to action ------------------------------------------ */
+/* Mirrors leafphp.dev: soft hairline card, heading face, ink button. */
+
+body {
+  --cta-ink-bg: #f3eee8;
+  --cta-ink-fg: #120e0b;
+}
+
+body.-light {
+  --cta-ink-bg: #17120e;
+  --cta-ink-fg: #ffffff;
+}
 
 .post-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
-  margin: 2.25rem 0;
-  padding: 1.25rem 1.5rem;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+  padding: 1.5rem 1.75rem;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-left: 2px solid var(--brand);
+  border-radius: 12px;
 }
 
 .post-cta strong {
   display: block;
   color: var(--text-1);
+  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-size: 1.2rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .post-cta span {
   display: block;
-  margin-top: 0.2rem;
-  color: var(--text-2);
-  font-size: 0.925rem;
+  margin-top: 0.35rem;
+  color: var(--text-3);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .post-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
-  padding: 0.6rem 1.1rem;
-  background: var(--brand);
-  color: #14100c;
-  font-size: 0.925rem;
-  font-weight: 600;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: var(--cta-ink-bg);
+  color: var(--cta-ink-fg);
+  font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-cta a i {
+  font-style: normal;
 }
 
 .post-cta a:hover {
-  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -12px rgba(23, 18, 14, 0.6);
 }
 
 @media (max-width: 640px) {
