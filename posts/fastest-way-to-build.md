@@ -36,7 +36,7 @@ So we changed what a new project hands to the agent. The Leaf skill now ships in
 
 <img src="/leaf-for-mac.jpg" style="width:100%; border-radius: 8px; margin: 15px 0;" alt="The Leaf for Mac page, showing the app building a ceramics shop from a one-line description" />
 
-We are building an official desktop app for Leaf. You download one app, describe what you want to build, and your AI starts from a working Leaf project instead of an empty folder. There is no PHP to install and nothing to configure.
+We are building an official desktop app for Leaf. You download one app, describe what you want to build, and your AI starts from a working Leaf project instead of an empty folder. There is no setup needed on your end, you download the app, it sets everything up for you and you start building with your favorite agent.
 
 Leaf for Mac works with the Claude, ChatGPT or Gemini account you already pay for, and we do not sell any AI ourselves. The code it produces is a normal Leaf app on your Mac that any developer can pick up later. The app is in private testing right now, and it will be free when it lands. You can follow the build at [desktop.leafphp.dev](https://desktop.leafphp.dev).
 
@@ -59,6 +59,14 @@ The difference shows up in the numbers. On our test Mac, a JSON route in the Lea
 
 - Eien is only available to v5.x of Leaf and its modules. It needs Leaf 5.1 or newer, so update Leaf and your modules to their latest releases.
 - Eien's worker mode runs on Apple Silicon Macs and on Linux. On Windows and Intel Macs, `leaf serve` keeps using PHP's built-in server, so installing Eien is safe and changes nothing there.
+
+<div class="post-cta not-prose">
+  <div>
+    <strong>Try Eien on your app</strong>
+    <span>It takes two commands and no rewrite.</span>
+  </div>
+  <a href="https://leafphp.dev/docs/eien">Read the Eien docs</a>
+</div>
 
 ## PHP 8.6
 
@@ -103,5 +111,13 @@ If your company runs on Leaf and wants to help, the [support page](https://leafp
 Eien, the agent changes and the PHP 8.6 work are all released, and you can use them today. Before publishing, we ran every command and code sample in this post on a fresh Leaf MVC app to make sure it works as written.
 
 Leaf for Mac is the piece still to come, and getting it out of private testing is where the next few weeks go.
+
+<div class="post-cta not-prose">
+  <div>
+    <strong>Start building with Leaf</strong>
+    <span>Create a new app with one command, by hand or with your coding agent.</span>
+  </div>
+  <a href="https://leafphp.dev/docs/">Get started</a>
+</div>
 
 Thank you to everyone who filed issues and sent pull requests this year. If you are starting something on Leaf, tell us about it on [Discord](https://discord.gg/Pkrm9NJPE3) or on X at [@leafphp](https://x.com/leafphp).

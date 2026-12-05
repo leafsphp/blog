@@ -312,3 +312,52 @@ pre::-webkit-scrollbar-thumb {
 .lc .arrow{font-size:28px;fill:var(--vp-c-text-3,#737373)}
 .lc .key{fill:var(--vp-c-brand-1,#D4652E)}
 .lc .keyrest{fill:var(--vp-c-divider,rgba(0,0,0,.08))}
+
+/* --- post call to action ------------------------------------------ */
+
+.post-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 2.25rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--brand);
+}
+
+.post-cta strong {
+  display: block;
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.post-cta span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text-2);
+  font-size: 0.925rem;
+}
+
+.post-cta a {
+  flex-shrink: 0;
+  padding: 0.6rem 1.1rem;
+  background: var(--brand);
+  color: #14100c;
+  font-size: 0.925rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.post-cta a:hover {
+  filter: brightness(1.08);
+}
+
+@media (max-width: 640px) {
+  .post-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
