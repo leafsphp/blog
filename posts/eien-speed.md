@@ -1,6 +1,6 @@
 ---
 title: 'Eien: the speed PHP developers keep asking for'
-date: 2026-12-15
+date: 2026-12-17
 author: Michael Darko
 github: mychidarko
 twitter: '@mychidarko'
@@ -356,14 +356,15 @@ Neither of these is async, and we are not going to call them that. They cover th
 We also gave `leaf serve` a new screen this week. It tells you which engine is serving your app and prints one line for every request, with the status and how long it took:
 
 ```txt
-  Leaf v5.1.1
+  Leaf v5.2.0
 
   ➜  Local:   http://localhost:5500
   ➜  Engine:  Eien (worker mode, restarts when files change)
+  ➜  Classic: leaf serve --classic
 
   Press Ctrl+C to stop
 
-  13:07:23  200  GET    /  5.4ms
+  13:07:23  200  GET    /  5.6ms
   13:07:23  404  GET    /nope  1.1ms
 ```
 
