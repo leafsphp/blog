@@ -104,7 +104,7 @@ $response = fetch([
 
 With the guard on, Fetch refuses addresses that point at private networks, at the machine itself or at your own app. It checks every redirect along the way, and it connects to the exact address it checked so the answer cannot change between the check and the request. A refused URL throws an exception that tells you why. The guard shipped in Fetch v5.1.0. Since v5.2.0 it also guards the answer, because the server at that address belongs to somebody else: reading stops at 1 MiB, the whole request gets 30 seconds, a compressed answer is not expanded and no cookies are kept. The rules behind it are written down with a shared list of test cases, so the same guard can be built for other languages later.
 
-A lot of other modules went through Shield checks, and we found some other things we could tighten to keepmost apps safe with no configuration. If you've not updated your Leaf modules this week, take a quick minute to run `composer update`
+A lot of other modules went through Shield checks, and we found some other things we could tighten to keep most apps safe with no configuration. If you've not updated your Leaf modules this week, take a quick minute to run `composer update`.
 
 ## What this version does not cover
 
