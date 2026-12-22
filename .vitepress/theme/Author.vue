@@ -41,7 +41,7 @@ const stack = computed(() =>
             <dd style="color: var(--text-1)">{{ frontmatter.author }}</dd>
             <dt class="sr-only">Contributors</dt>
             <dd class="mono-label" style="color: var(--text-2)">
-              + {{ frontmatter.contributors.length }} contributors
+              + {{ frontmatter.contributors.length }} {{ frontmatter.contributors.length === 1 ? 'contributor' : 'contributors' }}
             </dd>
           </dl>
         </li>
