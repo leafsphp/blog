@@ -3,6 +3,8 @@ title: 'Introducing Shield: security work for teams with no security team'
 date: 2026-12-22
 author: Michael Darko
 github: mychidarko
+contributors:
+  - console45
 twitter: '@mychidarko'
 image: /shield.png
 description: Shield is a new security product from the Leaf team. It checks what an attacker can see from outside, reads your server, its logs, its packages and your payment code, and waits for your yes before anything changes. It is in early access today.
@@ -18,7 +20,7 @@ Right now, somebody you will never meet is going through a list of servers, look
 
 ## Where this came from
 
-Shield did not start as a product. It started as hands-on security work for a private company that had no security team. I did that work with Cosmos, and by the end of it we had a set of playbooks that I kept wishing I could hand to every small team I know.
+Shield did not start as a product. It started as hands-on security work for a private company that had no security team. I did that work with [Cosmos Appiah](https://github.com/console45), and by the end of it we had a set of playbooks that I kept wishing I could hand to every small team I know.
 
 Two things from that kind of work stay with me, because neither of them needs a password.
 
@@ -104,7 +106,7 @@ $response = fetch([
 
 With the guard on, Fetch refuses addresses that point at private networks, at the machine itself or at your own app. It checks every redirect along the way, and it connects to the exact address it checked so the answer cannot change between the check and the request. A refused URL throws an exception that tells you why. The guard shipped in Fetch v5.1.0. Since v5.2.0 it also guards the answer, because the server at that address belongs to somebody else: reading stops at 1 MiB, the whole request gets 30 seconds, a compressed answer is not expanded and no cookies are kept. The rules behind it are written down with a shared list of test cases, so the same guard can be built for other languages later.
 
-The payment check has a Leaf story too. The week it was written, our Paystack package got a fix of exactly the kind it looks for. An app with no secret key set accepted a webhook signed with an empty key. That is closed in `leafs/paystack` v5.0.1, so if you take Paystack payments through Leaf, update today.
+The payment check has a Leaf story too. The week it was written, we went back through Leaf's own payment packages and tightened how they check a webhook's signature. If you take payments through Leaf, update your packages today.
 
 ## What this version does not cover
 
