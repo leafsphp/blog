@@ -5,7 +5,7 @@ author: Michael Darko
 github: mychidarko
 twitter: '@mychidarko'
 image: /shield.png
-description: Shield is a new security product from the Leaf team. It checks what an attacker can see from outside, reads your server from inside, and waits for your yes before anything changes. It is in early access today.
+description: Shield is a new security product from the Leaf team. It checks what an attacker can see from outside, reads your server, its logs, its packages and your payment code, and waits for your yes before anything changes. It is in early access today.
 ---
 
 <img src="/shield.png" style="width:100%; border-radius: 8px; margin-bottom: 15px;" alt="Shield by Leaf. An example outside check report with five findings. The first reads: admin panel reachable from the internet. The other four are blacked out. Headline: What can a stranger see about your company?" />
@@ -18,7 +18,7 @@ Right now, somebody you will never meet is going through a list of servers, look
 
 ## Where this came from
 
-Shield did not start as a product. It started as hands-on security work for a private company that had no security team. By the end of it we had a set of playbooks that I kept wishing I could hand to every small team I know.
+Shield did not start as a product. It started as hands-on security work for a private company that had no security team. I did that work with Cosmos, and by the end of it we had a set of playbooks that I kept wishing I could hand to every small team I know.
 
 Two things from that kind of work stay with me, because neither of them needs a password.
 
@@ -36,13 +36,19 @@ It is built for the kind of team I described at the top, with a developer or two
 
 A first run is short. You sign a letter that names the site Shield may check and the time window it may check it in. The outside check runs inside that window. After that you install the relay on your server, and it reads the server once. What comes back is a list of findings ranked from critical to low, and your team decides which fixes go ahead.
 
-Under that, Shield has two parts you can use today and a third that is planned.
+Under that, Shield has five checks you can use today and one part that is planned.
 
 **The outside check** looks at your company the way an attacker without a password does. It finds your subdomains from public certificate records, checks your mail records to see if your domain can be spoofed, looks for keys leaked in your public code repos, and checks whether settings files or admin panels answer to the whole internet. It also maps your routes the way an attacker would, so you get to read the list of exposed routes yourself. The outside check never logs in, never guesses a password and never exploits what it finds, and the deeper parts of it only run after you sign a letter that names the site and the time window.
 
 **The relay** runs on your server and reads what the outside check cannot see, which covers things like who can sign in, what is listening on which port, how the web server is configured, which files hold secrets and what the logs say about recent visitors. It is read-only, and it never prints a key or a password. It is built for a plain Linux server on any cloud, and we have tested it on Ubuntu, Debian and Rocky Linux so far.
 
-**Audit** is the planned third part. It will keep a copy of your logs off the server, where an intruder cannot erase them. We will write about it when it exists.
+**The log check** adds what has been happening to the server. It reads the last seven days of the logs the server already keeps: web requests, web server errors, app logs and sign-ins. The report covers things like requests for files that should never be served and whether any were answered, repeated posts to your sign-in routes, SSH guessing and new admin accounts. What leaves the server is counts, addresses, account names and dates. A log message, a query string or the value of a secret never does.
+
+**The package check** lists the software on the server with its versions, from system packages to what each app pins in its Composer, npm, Yarn and Go files. That list is then matched against public vulnerability data from [OSV](https://osv.dev). You get the packages known to be malicious, the vulnerabilities that are being used in real attacks, one update line per package, and the programs no package owns, which no update will ever reach. The match sends package names and versions and nothing else, and it can be run again on a schedule so a vulnerability published next week is found next week.
+
+**The payment check** is for apps that take money. It reads your code from a copy on your own machine and finds each place the app talks to a payment provider. For each one it reports whether a webhook checks its signature, whether a payment is confirmed by its own status, whether the amount and currency are compared with what you expected, and whether a webhook remembers the events it has already handled. It has rules for Stripe, Paystack, Paddle, Flutterwave, PayPal, Lemon Squeezy, Razorpay and Square.
+
+**Audit** is the planned part. It will keep a copy of your logs off the server, where an intruder cannot erase them. We will write about it when it exists.
 
 ## Nothing changes without your yes
 
@@ -96,11 +102,13 @@ $response = fetch([
 ]);
 ```
 
-With the guard on, Fetch refuses addresses that point at private networks, at the machine itself or at your own app. It checks every redirect along the way, and it connects to the exact address it checked so the answer cannot change between the check and the request. A refused URL throws an exception that tells you why. The guard shipped in Fetch v5.1.0. The rules behind it are written down with a shared list of test cases, so the same guard can be built for other languages later.
+With the guard on, Fetch refuses addresses that point at private networks, at the machine itself or at your own app. It checks every redirect along the way, and it connects to the exact address it checked so the answer cannot change between the check and the request. A refused URL throws an exception that tells you why. The guard shipped in Fetch v5.1.0. Since v5.2.0 it also guards the answer, because the server at that address belongs to somebody else: reading stops at 1 MiB, the whole request gets 30 seconds, a compressed answer is not expanded and no cookies are kept. The rules behind it are written down with a shared list of test cases, so the same guard can be built for other languages later.
+
+The payment check has a Leaf story too. The week it was written, our Paystack package got a fix of exactly the kind it looks for. An app with no secret key set accepted a webhook signed with an empty key. That is closed in `leafs/paystack` v5.0.1, so if you take Paystack payments through Leaf, update today.
 
 ## What this version does not cover
 
-Shield is new, and the first version is small on purpose. The relay sees only the server it is installed on, so cloud accounts and managed services are outside its reach for now. It cannot be installed on shared hosting. It also will not help in the middle of a breach, which is a different kind of work.
+Shield is new, and the first version is small on purpose. Every check passes its tests against servers and apps we broke on purpose, and none of them has run on a customer's server yet. That is what early access is for. The relay sees only the server it is installed on, so cloud accounts and managed services are outside its reach for now. It cannot be installed on shared hosting. It also will not help in the middle of a breach, which is a different kind of work. The log check sees the address of each request and not its body, and the package check does not read apps inside containers yet.
 
 <div class="post-cta not-prose">
   <div>
