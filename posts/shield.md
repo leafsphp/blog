@@ -13,7 +13,7 @@ description: Shield is a new security product from the Leaf team. It checks what
 <img src="/shield.png" style="width:100%; border-radius: 8px; margin-bottom: 15px;" alt="Shield by Leaf. An example outside check report with five findings. The first reads: admin panel reachable from the internet. The other four are blacked out. Headline: What can a stranger see about your company?" />
 
 <p>
-Right now, somebody you will never meet is going through a list of servers, looking for one with a door left open. Yours is on the list, and so is everyone's. We learnt that the hard way and that took us down a wormhole of security concepts and what most small teams lack. Most of the teams we talk to have no security person to look back, just a developer or two, a server somebody set up a while ago, and a hope that nobody is looking too closely. We built Shield for this, and today we are opening early access.
+Right now, somebody you will never meet is going through a list of servers, looking for one with a door left open. Yours is on the list, and so is everyone's. We learnt that the hard way and that took us down a wormhole of security concepts and what most small teams lack. Most of the teams we talk to have no security person to look back, just a developer or two, a server somebody set up a while ago, and a hope that nobody is looking too closely. We built <a href="https://shield.leafphp.dev">Shield</a> for this, and today we are opening early access. You can <a href="https://shield.leafphp.dev">see what it does</a> or <a href="https://shield.leafphp.dev/#contact">request a check</a> for your own site.
 </p>
 
 ---
