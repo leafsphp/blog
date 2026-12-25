@@ -5,7 +5,7 @@ author: Michael Darko
 github: mychidarko
 twitter: '@mychidarko'
 image: /shoply-0-5.jpg
-description: You can get an AI to build you an online store, and you will spend days prompting your way to refunds, stock and receipts. Shoply is that store, already built, and one prompt sets it up. Here is what is in it after v0.4 and v0.5.
+description: You can get an AI to build you an online store, and you will spend days prompting your way to cancellations, stock and receipts. Shoply is that store, already built, and one prompt sets it up. Here is what is in it after v0.4 and v0.5.
 ---
 
 <img src="/shoply-0-5.jpg" style="width:100%; border-radius: 8px; margin-bottom: 15px;" alt="Shoply by Leaf. Headline: Don't build your store from scratch. Beside it, the Shoply point of sale with four products in the cart, a total of 106 dollars, 120 dollars cash given and 14 dollars change." />
